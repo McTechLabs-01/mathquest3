@@ -159,9 +159,8 @@ export function makeQuestion(type: string, diff: Diff): Question {
       const sets: Record<Diff, number[][]> = { easy: [[1, 2], [1, 4], [3, 4], [1, 3]], medium: [[2, 3], [3, 5], [5, 8], [7, 10]], hard: [[5, 7], [3, 8], [7, 9], [11, 15]] };
       const f = sets[diff]; let f1 = f[r(0, 3)], f2 = f[r(0, 3)];
       while (f1 === f2) f2 = f[r(0, 3)];
-      const big = f1[0] / f1[1] >= f2[0] / f2[1] ? f1 : f2, small = big === f1 ? f2 : f1;
+      const big = f1[0] / f1[1] >= f2[0] / f2[1] ? f1 : f2;
       return { q: `Which is bigger?\n${f1[0]}/${f1[1]}  or  ${f2[0]}/${f2[1]}`, cat: "FRACTIONS", correct: `${big[0]}/${big[1]}`, opts: [`${f1[0]}/${f1[1]}`, `${f2[0]}/${f2[1]}`], visual: { kind: "fraction", parts: [{ n: f1[0], d: f1[1] }, { n: f2[0], d: f2[1] }] }, hints: [`Compare the shaded slices.`, `Or cross-multiply: ${f1[0]}×${f2[1]} vs ${f2[0]}×${f1[1]}`] };
-      void small;
     }
     case "geometry": {
       const l = r(2, 12), w = r(2, 12);
@@ -187,13 +186,13 @@ export function makeQuestion(type: string, diff: Diff): Question {
       const lim = diff === "easy" ? 4 : 5;
       const x = r(diff === "easy" ? 0 : -lim, lim), y = r(diff === "easy" ? 0 : -lim, lim), ans = `(${x},${y})`;
       const o = new Set([ans, `(${y},${x})`, `(${-x},${y})`, `(${x},${-y})`, `(${x + 1},${y})`]);
-      return { q: `Where is the glowing gem?`, cat: "COORDINATE GRID", correct: ans, opts: shuffle([...o]).slice(0, 4).includes(ans) ? shuffle([...o]).filter((_, i, arr) => i < 4 || arr[i] === ans).slice(0, 4).concat([]).filter((v, i, a) => a.indexOf(v) === i) : shuffle([ans, ...[...o].filter((v) => v !== ans).slice(0, 3)]), visual: { kind: "grid", x, y }, hints: [`Start at the center (0,0).`, `Count across for x first, then up/down for y.`] };
+      return { q: `Where is the glowing gem?`, cat: "COORDINATE GRID", correct: ans, opts: shuffle([ans, ...[...o].filter((v) => v !== ans).slice(0, 3)]), visual: { kind: "grid", x, y }, hints: [`Start at the center (0,0).`, `Count across for x first, then up/down for y.`] };
     }
     case "fractionslice": {
       const d = diff === "easy" ? [2, 3, 4][r(0, 2)] : diff === "medium" ? [4, 5, 6, 8][r(0, 3)] : [6, 8, 10, 12][r(0, 3)];
       const n = r(1, d - 1), ans = `${n}/${d}`;
       const o = new Set([ans, `${d - n}/${d}`, `${n}/${d + 1}`, `${Math.min(d, n + 1)}/${d}`]);
-      return { q: `What fraction of the pizza is shaded?`, cat: "FRACTION SLICES", correct: ans, opts: shuffle([...o]).slice(0, 4), visual: { kind: "fraction", parts: [{ n, d }] }, hints: [`Count all the slices: that's the bottom number.`, `Count the shaded slices: that's the top.`] };
+      return { q: `What fraction of the pizza is shaded?`, cat: "FRACTION SLICES", correct: ans, opts: shuffle([ans, ...[...o].filter((v) => v !== ans).slice(0, 3)]), visual: { kind: "fraction", parts: [{ n, d }] }, hints: [`Count all the slices: that's the bottom number.`, `Count the shaded slices: that's the top.`] };
     }
   }
   const a = r(1, 50), b = r(1, 50);
