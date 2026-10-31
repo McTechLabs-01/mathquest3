@@ -14,7 +14,51 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      profiles: {
+        Row: {
+          accuracy: number
+          avatar: string
+          created_at: string
+          display_name: string
+          duel_wins: number
+          gold: number
+          hero_class: string
+          id: string
+          save_data: Json
+          total_games: number
+          total_stars: number
+          updated_at: string
+        }
+        Insert: {
+          accuracy?: number
+          avatar?: string
+          created_at?: string
+          display_name?: string
+          duel_wins?: number
+          gold?: number
+          hero_class?: string
+          id: string
+          save_data?: Json
+          total_games?: number
+          total_stars?: number
+          updated_at?: string
+        }
+        Update: {
+          accuracy?: number
+          avatar?: string
+          created_at?: string
+          display_name?: string
+          duel_wins?: number
+          gold?: number
+          hero_class?: string
+          id?: string
+          save_data?: Json
+          total_games?: number
+          total_stars?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
