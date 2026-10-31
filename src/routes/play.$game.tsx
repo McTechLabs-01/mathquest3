@@ -98,7 +98,7 @@ function Quiz({ gameId, diff, onAgain, onChange }: { gameId: string; diff: Diff;
 
   function next(lastOk: boolean) {
     if (i + 1 >= TOTAL) {
-      const c = correct + (lastOk ? 1 : 0) - 0; // state may lag one tick
+      const c = correct + (lastOk ? 1 : 0); // state may lag one tick
       const finalC = Math.min(TOTAL, c);
       const acc = Math.round((finalC / TOTAL) * 100), stars = starsFor(acc);
       const gold = goldForGame(finalC, TOTAL, heroStats(getSave()).goldBonus);
@@ -111,7 +111,7 @@ function Quiz({ gameId, diff, onAgain, onChange }: { gameId: string; diff: Diff;
     setI((x) => x + 1); setPicked(null); setHints(0);
   }
 
-  function useHint() {
+  function takeHint() {
     if (hints >= q.hints.length) return;
     const st = heroStats(getSave());
     if (!st.freeHints) {
@@ -150,7 +150,7 @@ function Quiz({ gameId, diff, onAgain, onChange }: { gameId: string; diff: Diff;
       <QuestionCard q={q} />
       <AnswerPad key={i} q={q} picked={picked} onPick={answer} mode={mode} timeLimit={timeLimit} />
       <div className="flex items-center gap-2">
-        <button onClick={useHint} disabled={picked != null || hints >= q.hints.length} className="rounded-full bg-muted px-4 py-2 text-sm font-bold disabled:opacity-40">
+        <button onClick={takeHint} disabled={picked != null || hints >= q.hints.length} className="rounded-full bg-muted px-4 py-2 text-sm font-bold disabled:opacity-40">
           💡 Hint {heroStats(getSave()).freeHints ? "(free 🦉)" : `(${HINT_COST}🪙)`}
         </button>
       </div>
