@@ -49,9 +49,9 @@ function Duel() {
       const st = ch.presenceState<{ name: string; avatar: string }>();
       const ids = Object.keys(st).sort();
       const other = ids.find((k) => k !== me);
-      if (other) setOpp((o) => o ?? { name: st[other][0].name, avatar: st[other][0].avatar, score: 0, idx: 0 });
+      if (other) setOpp((o) => o ?? { name: st[other]![0]!.name, avatar: st[other]![0]!.avatar, score: 0, idx: 0 });
       if (ids.length >= 2 && ids[0] === me) {
-        const questions = buildQuestions(TOPICS[Math.floor(Math.random() * TOPICS.length)], "medium", N);
+        const questions = buildQuestions(TOPICS[Math.floor(Math.random() * TOPICS.length)]!, "medium", N);
         void ch.send({ type: "broadcast", event: "start", payload: { questions } });
         start(questions);
       }
@@ -69,7 +69,7 @@ function Duel() {
     ch.on("presence", { event: "sync" }, () => {
       if (done) return;
       const ids = Object.keys(ch.presenceState()).sort();
-      if (ids.length >= 2 && ids[0] === me) { done = true; const c = code4(); void ch.send({ type: "broadcast", event: "match", payload: { to: ids[1], code: c } }); leaveLobby(); joinRoom(c); }
+      if (ids.length >= 2 && ids[0] === me) { done = true; const c = code4(); void ch.send({ type: "broadcast", event: "match", payload: { to: ids[1]!, code: c } }); leaveLobby(); joinRoom(c); }
     })
       .on("broadcast", { event: "match" }, ({ payload }) => { if (payload.to === me && !done) { done = true; leaveLobby(); joinRoom(payload.code); } })
       .subscribe(async (st) => { if (st === "SUBSCRIBED") await ch.track({ t: Date.now() }); });
@@ -85,7 +85,7 @@ function Duel() {
   function answer(o: string) {
     if (picked) return;
     setPicked(o);
-    const ok = o === qs[i].correct;
+    const ok = o === qs[i]!.correct;
     const ns = score + (ok ? 1 : 0);
     ok ? sfx.combo(ns) : sfx.wrong();
     setScore(ns);
@@ -137,8 +137,8 @@ function Duel() {
       </div>
       {phase === "playing" ? (
         <>
-          <QuestionCard q={qs[i]} />
-          <AnswerPad key={i} q={qs[i]} picked={picked} onPick={answer} />
+          <QuestionCard q={qs[i]!} />
+          <AnswerPad key={i} q={qs[i]!} picked={picked} onPick={answer} />
         </>
       ) : (
         <div className="pop-in space-y-3 rounded-3xl border border-border bg-card p-6 text-center">

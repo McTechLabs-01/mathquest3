@@ -109,7 +109,7 @@ export async function attachUser(id: string | null) {
 }
 
 export function heroStats(s: Save) {
-  const cls = CLASSES.find((c) => c.id === s.heroClass) ?? CLASSES[0];
+  const cls = CLASSES.find((c) => c.id === s.heroClass) ?? CLASSES[0]!;
   const gear = Object.values(s.equipped).map((id) => ITEMS.find((i) => i.id === id)).filter(Boolean) as Item[];
   const sum = (k: "atk" | "def" | "hp" | "gold" | "crit") => gear.reduce((a, i) => a + (i[k] ?? 0), 0);
   return {

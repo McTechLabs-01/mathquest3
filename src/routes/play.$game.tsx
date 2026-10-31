@@ -50,7 +50,7 @@ function Play() {
 
 function Quiz({ gameId, diff, onAgain, onChange }: { gameId: string; diff: Diff; onAgain: () => void; onChange: () => void }) {
   const g = GAMES.find((x) => x.id === gameId)!;
-  const mathType = g.arcade ? ARCADE_MATH[g.arcade] : g.id;
+  const mathType = g.arcade ? (ARCADE_MATH[g.arcade] ?? g.id) : g.id;
   const timeLimit = g.arcade === "meteor" ? 12 : 20;
   const [qs] = useState<Question[]>(() => buildQuestions(mathType, diff, TOTAL));
   const [i, setI] = useState(0);
@@ -62,7 +62,7 @@ function Quiz({ gameId, diff, onAgain, onChange }: { gameId: string; diff: Diff;
   const [ai, setAi] = useState([0, 0]);
   const [done, setDone] = useState<null | { stars: number; gold: number; acc: number }>(null);
   const fx = useFx();
-  const q = qs[i];
+  const q = qs[i]!;
   const pickedRef = useRef(picked);
   pickedRef.current = picked;
 
@@ -92,7 +92,7 @@ function Quiz({ gameId, diff, onAgain, onChange }: { gameId: string; diff: Diff;
       setStreak(0); sfx.wrong(); fx.doShake(1);
       setHints(q.hints.length); // show worked steps when stuck
     }
-    if (g.arcade === "grandprix") setAi(([a, b]) => [a + (Math.random() < 0.65 ? 1 : 0), b + (Math.random() < 0.5 ? 1 : 0)]);
+    if (g.arcade === "grandprix") setAi(([a = 0, b = 0]) => [a + (Math.random() < 0.65 ? 1 : 0), b + (Math.random() < 0.5 ? 1 : 0)]);
     setTimeout(() => next(ok), ok ? 900 : 2200);
   }
 
