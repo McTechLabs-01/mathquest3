@@ -50,7 +50,7 @@ function Grid({ x, y }: { x: number; y: number }) {
   );
 }
 
-function Pie({ n, d, label }: { n: number; d: number; label?: string }) {
+function Pie({ n, d, label }: { n: number; d: number; label?: string | undefined }) {
   const R = 60;
   return (
     <div className="text-center">

@@ -31,7 +31,7 @@ export function Scratchpad() {
     if (!drawing.current) return;
     const ctx = canvas.current!.getContext("2d")!;
     const p = pos(e);
-    const col = getComputedStyle(document.documentElement).getPropertyValue(COLORS[color].slice(4, -1)).trim();
+    const col = getComputedStyle(document.documentElement).getPropertyValue((COLORS[color] ?? "var(--neon-1)").slice(4, -1)).trim();
     ctx.globalCompositeOperation = erase ? "destination-out" : "source-over";
     ctx.strokeStyle = col; ctx.lineWidth = erase ? 40 : 6; ctx.lineCap = "round";
     ctx.shadowColor = col; ctx.shadowBlur = erase ? 0 : 14;
