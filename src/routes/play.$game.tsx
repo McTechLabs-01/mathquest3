@@ -146,7 +146,7 @@ function Quiz({ gameId, diff, onAgain, onChange }: { gameId: string; diff: Diff;
         <span className={`font-display ${time <= 5 ? "text-destructive" : ""}`}>⏱ {time}</span>
         {streak >= 2 && <span className="rounded-full bg-crit px-2 font-display text-primary-foreground">🔥{streak}</span>}
       </div>
-      {g.arcade === "grandprix" && <Race lanes={[{ icon: getSave().avatar, v: correct, me: true }, { icon: "🤖", v: ai[0] }, { icon: "👾", v: ai[1] }]} />}
+      {g.arcade === "grandprix" && <Race lanes={[{ icon: getSave().avatar, v: correct, me: true }, { icon: "🤖", v: ai[0] ?? 0 }, { icon: "👾", v: ai[1] ?? 0 }]} />}
       <QuestionCard q={q} />
       <AnswerPad key={i} q={q} picked={picked} onPick={answer} mode={mode} timeLimit={timeLimit} />
       <div className="flex items-center gap-2">
