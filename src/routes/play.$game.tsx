@@ -1,6 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
+import { recordGame } from "@/game/progress";
 import { ARCADE_MATH, GAMES, goldForGame, starsFor } from "@/game/data";
 import { buildQuestions, type Diff, type Question } from "@/game/questions";
 import { getSave, heroStats, HINT_COST, update } from "@/game/store";
@@ -50,7 +51,7 @@ function Play() {
 
 function Quiz({ gameId, diff, onAgain, onChange }: { gameId: string; diff: Diff; onAgain: () => void; onChange: () => void }) {
   const g = GAMES.find((x) => x.id === gameId)!;
-  const mathType = g.arcade ? (ARCADE_MATH[g.arcade] ?? g.id) : g.id;
+  const mathType = g.arcade ? (ARCADE_MATH[g.id] ?? ARCADE_MATH[g.arcade] ?? g.id) : g.id;
   const timeLimit = g.arcade === "meteor" ? 12 : 20;
   const [qs] = useState<Question[]>(() => buildQuestions(mathType, diff, TOTAL));
   const [i, setI] = useState(0);
@@ -102,7 +103,7 @@ function Quiz({ gameId, diff, onAgain, onChange }: { gameId: string; diff: Diff;
       const finalC = Math.min(TOTAL, c);
       const acc = Math.round((finalC / TOTAL) * 100), stars = starsFor(acc);
       const gold = goldForGame(finalC, TOTAL, heroStats(getSave()).goldBonus);
-      update((s) => ({ gold: s.gold + gold, totalStars: s.totalStars + stars, totalGames: s.totalGames + 1, totalCorrect: s.totalCorrect + finalC, totalAnswered: s.totalAnswered + TOTAL }));
+      update((s) => ({ gold: s.gold + gold, totalStars: s.totalStars + stars, totalGames: s.totalGames + 1, totalCorrect: s.totalCorrect + finalC, totalAnswered: s.totalAnswered + TOTAL, ...recordGame(s, g.id, finalC, stars) }));
       stars >= 2 ? sfx.victory() : sfx.defeat();
       sfx.coin();
       setDone({ stars, gold, acc });
