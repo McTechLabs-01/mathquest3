@@ -15,6 +15,7 @@ import { Route as DuelRouteImport } from './routes/duel'
 import { Route as LeaderboardRouteImport } from './routes/leaderboard'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as ShopRouteImport } from './routes/shop'
+import { Route as TrophiesRouteImport } from './routes/trophies'
 import { Route as PlayGameRouteImport } from './routes/play.$game'
 
 const IndexRoute = IndexRouteImport.update({
@@ -47,6 +48,11 @@ const ShopRoute = ShopRouteImport.update({
   path: '/shop',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TrophiesRoute = TrophiesRouteImport.update({
+  id: '/trophies',
+  path: '/trophies',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PlayGameRoute = PlayGameRouteImport.update({
   id: '/play/$game',
   path: '/play/$game',
@@ -60,6 +66,7 @@ export interface FileRoutesByFullPath {
   '/leaderboard': typeof LeaderboardRoute
   '/profile': typeof ProfileRoute
   '/shop': typeof ShopRoute
+  '/trophies': typeof TrophiesRoute
   '/play/$game': typeof PlayGameRoute
 }
 export interface FileRoutesByTo {
@@ -69,6 +76,7 @@ export interface FileRoutesByTo {
   '/leaderboard': typeof LeaderboardRoute
   '/profile': typeof ProfileRoute
   '/shop': typeof ShopRoute
+  '/trophies': typeof TrophiesRoute
   '/play/$game': typeof PlayGameRoute
 }
 export interface FileRoutesById {
@@ -79,6 +87,7 @@ export interface FileRoutesById {
   '/leaderboard': typeof LeaderboardRoute
   '/profile': typeof ProfileRoute
   '/shop': typeof ShopRoute
+  '/trophies': typeof TrophiesRoute
   '/play/$game': typeof PlayGameRoute
 }
 export interface FileRouteTypes {
@@ -90,6 +99,7 @@ export interface FileRouteTypes {
     | '/leaderboard'
     | '/profile'
     | '/shop'
+    | '/trophies'
     | '/play/$game'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -99,6 +109,7 @@ export interface FileRouteTypes {
     | '/leaderboard'
     | '/profile'
     | '/shop'
+    | '/trophies'
     | '/play/$game'
   id:
     | '__root__'
@@ -108,6 +119,7 @@ export interface FileRouteTypes {
     | '/leaderboard'
     | '/profile'
     | '/shop'
+    | '/trophies'
     | '/play/$game'
   fileRoutesById: FileRoutesById
 }
@@ -118,6 +130,7 @@ export interface RootRouteChildren {
   LeaderboardRoute: typeof LeaderboardRoute
   ProfileRoute: typeof ProfileRoute
   ShopRoute: typeof ShopRoute
+  TrophiesRoute: typeof TrophiesRoute
   PlayGameRoute: typeof PlayGameRoute
 }
 
@@ -165,6 +178,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShopRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/trophies': {
+      id: '/trophies'
+      path: '/trophies'
+      fullPath: '/trophies'
+      preLoaderRoute: typeof TrophiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/play/$game': {
       id: '/play/$game'
       path: '/play/$game'
@@ -182,6 +202,7 @@ const rootRouteChildren: RootRouteChildren = {
   LeaderboardRoute: LeaderboardRoute,
   ProfileRoute: ProfileRoute,
   ShopRoute: ShopRoute,
+  TrophiesRoute: TrophiesRoute,
   PlayGameRoute: PlayGameRoute,
 }
 export const routeTree = rootRouteImport

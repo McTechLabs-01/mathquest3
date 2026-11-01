@@ -19,6 +19,11 @@ export type Save = {
   music: boolean;
   theme: "dark" | "light";
   onboarded: boolean;
+  played: string[];
+  trophies: string[];
+  daily: { date: string; games: number; correct: number; perfect: number; claimed: string[] };
+  loginStreak: number;
+  lastLogin: string;
 };
 
 const KEY = "mathquest3_save";
@@ -26,6 +31,7 @@ export const defaultSave = (): Save => ({
   name: "Hero", avatar: "🧙", heroClass: "mage", gold: 50, owned: [], equipped: {}, unlockedBoss: 1,
   totalStars: 0, totalGames: 0, totalCorrect: 0, totalAnswered: 0, duelWins: 0,
   sound: true, music: false, theme: "dark", onboarded: false,
+  played: [], trophies: [], daily: { date: "", games: 0, correct: 0, perfect: 0, claimed: [] }, loginStreak: 0, lastLogin: "",
 });
 
 let state: Save = defaultSave();
@@ -95,6 +101,8 @@ export async function attachUser(id: string | null) {
         ...defaultSave(), ...cloud,
         gold: Math.max(cloud.gold ?? 0, local.gold),
         owned: [...new Set([...(cloud.owned ?? []), ...local.owned])],
+        played: [...new Set([...(cloud.played ?? []), ...local.played])],
+        trophies: [...new Set([...(cloud.trophies ?? []), ...local.trophies])],
         unlockedBoss: Math.max(cloud.unlockedBoss ?? 1, local.unlockedBoss),
         totalStars: Math.max(cloud.totalStars ?? 0, local.totalStars),
         totalGames: Math.max(cloud.totalGames ?? 0, local.totalGames),

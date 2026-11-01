@@ -34,11 +34,22 @@ export const GAMES: GameDef[] = [
   { id: "clockface", icon: "🕰️", label: "Clock Faces", desc: "Read the enchanted clock", diffs: ALL, visual: true },
   { id: "gridplot", icon: "💎", label: "Gem Grid", desc: "Find the gem's coordinates", diffs: ALL, visual: true },
   { id: "fractionslice", icon: "🥧", label: "Fraction Slices", desc: "Name the shaded slices", diffs: ALL, visual: true },
+  { id: "doubling", icon: "🪞", label: "Double Trouble", desc: "Doubles and halves", diffs: ALL },
+  { id: "placevalue", icon: "🏛️", label: "Place Value Palace", desc: "What's each digit worth?", diffs: ALL },
+  { id: "lcm", icon: "🧬", label: "GCF & LCM Lab", desc: "Shared factors & multiples", diffs: ALL },
+  { id: "average", icon: "📊", label: "Average Arena", desc: "Find the mean", diffs: ALL },
+  { id: "roman", icon: "🏺", label: "Roman Ruins", desc: "Decode Roman numerals", diffs: ALL },
+  { id: "speed", icon: "🐉", label: "Dragon Flight", desc: "Speed, distance & time", diffs: ALL },
+  { id: "inequality", icon: "🐊", label: "Greater Gator", desc: "Compare with < > =", diffs: ALL },
+  { id: "volume", icon: "📦", label: "Volume Vault", desc: "Volume of boxes", diffs: ALL },
   { id: "grandprix", icon: "🏎️", label: "Grand Prix", desc: "Answer to accelerate!", diffs: ALL, arcade: "grandprix" },
   { id: "meteor", icon: "☄️", label: "Meteor Shower", desc: "Blast the right meteor", diffs: ALL, arcade: "meteor" },
   { id: "bubbles", icon: "🫧", label: "Bubble Pop", desc: "Pop the right bubble", diffs: ALL, arcade: "bubbles" },
+  { id: "comet", icon: "🌠", label: "Comet Catch", desc: "Arcade doubles & halves", diffs: ALL, arcade: "meteor" },
+  { id: "balloons", icon: "🎈", label: "Balloon Burst", desc: "Arcade comparisons", diffs: ALL, arcade: "bubbles" },
+  { id: "kart", icon: "🛞", label: "Times Kart", desc: "Race on times tables", diffs: ALL, arcade: "grandprix" },
 ];
-export const ARCADE_MATH: Record<string, string> = { grandprix: "addition", meteor: "multiplication", bubbles: "mental" };
+export const ARCADE_MATH: Record<string, string> = { grandprix: "addition", meteor: "multiplication", bubbles: "mental", comet: "doubling", balloons: "inequality", kart: "multiplication" };
 
 export type HeroClass = { id: string; name: string; icon: string; color: string; desc: string; ability: string; abilityDesc: string; ultimate: string; ultDesc: string; atk: number; hp: number };
 export const CLASSES: HeroClass[] = [

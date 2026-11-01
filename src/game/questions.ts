@@ -195,6 +195,55 @@ export function makeQuestion(type: string, diff: Diff): Question {
       const o = new Set([ans, `${d - n}/${d}`, `${n}/${d + 1}`, `${Math.min(d, n + 1)}/${d}`]);
       return { q: `What fraction of the pizza is shaded?`, cat: "FRACTION SLICES", correct: ans, opts: shuffle([ans, ...[...o].filter((v) => v !== ans).slice(0, 3)]), visual: { kind: "fraction", parts: [{ n, d }] }, hints: [`Count all the slices: that's the bottom number.`, `Count the shaded slices: that's the top.`] };
     }
+    case "doubling": {
+      const max = diff === "easy" ? 25 : diff === "medium" ? 150 : 999;
+      const a = r(2, max), half = a % 2 === 0 && Math.random() < 0.5;
+      return half ? mkQ(`Half of ${a} = ?`, "DOUBLES & HALVES", a / 2, [`Split ${a} into two equal parts.`]) : mkQ(`Double ${a} = ?`, "DOUBLES & HALVES", a * 2, [`${a} + ${a}`]);
+    }
+    case "placevalue": {
+      const n = r(diff === "easy" ? 100 : 1000, diff === "easy" ? 999 : diff === "medium" ? 9999 : 99999);
+      const places = ["ones", "tens", "hundreds", "thousands", "ten-thousands"].slice(0, String(n).length);
+      const k = r(0, places.length - 1), digit = Math.floor(n / 10 ** k) % 10;
+      return mkQ(`What is the value of the ${places[k]} digit in ${n.toLocaleString()}?`, "PLACE VALUE", digit * 10 ** k, [`The ${places[k]} digit is ${digit}.`, `Multiply it by ${10 ** k}.`]);
+    }
+    case "lcm": {
+      const max = diff === "easy" ? 6 : diff === "medium" ? 12 : 20;
+      const a = r(2, max), b = r(2, max);
+      if (Math.random() < 0.5) return mkQ(`GCF of ${a * 2} and ${b * 2} = ?`, "GCF & LCM", gcd(a * 2, b * 2), [`List the factors of each number.`, `Pick the biggest one they share.`]);
+      return mkQ(`LCM of ${a} and ${b} = ?`, "GCF & LCM", (a * b) / gcd(a, b), [`List multiples of ${a}: ${a}, ${a * 2}, ${a * 3}…`, `Find the first one ${b} also divides.`]);
+    }
+    case "average": {
+      const n = diff === "easy" ? 3 : diff === "medium" ? 4 : 5, avg = r(2, diff === "hard" ? 60 : 20);
+      const nums = Array.from({ length: n - 1 }, () => r(1, avg * 2));
+      const last = avg * n - nums.reduce((a, b) => a + b, 0);
+      if (last < 0) return makeQuestion("average", diff);
+      const all = shuffle([...nums, last]);
+      return mkQ(`Mean of ${all.join(", ")} = ?`, "AVERAGES", avg, [`Add them: ${all.reduce((a, b) => a + b, 0)}.`, `Divide by ${n}.`]);
+    }
+    case "roman": {
+      const n = r(1, diff === "easy" ? 20 : diff === "medium" ? 100 : 2000);
+      const map: [number, string][] = [[1000, "M"], [900, "CM"], [500, "D"], [400, "CD"], [100, "C"], [90, "XC"], [50, "L"], [40, "XL"], [10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"]];
+      let x = n, out = ""; for (const [v, sym] of map) while (x >= v) { out += sym; x -= v; }
+      return mkQ(`${out} = ?`, "ROMAN NUMERALS", n, [`I=1, V=5, X=10, L=50, C=100, D=500, M=1000`, `A smaller symbol before a bigger one subtracts.`]);
+    }
+    case "speed": {
+      const sp = r(2, diff === "easy" ? 10 : 60), t = r(2, diff === "hard" ? 9 : 5);
+      const k = r(0, 2);
+      if (k === 0) return mkQ(`A dragon flies ${sp} km/h for ${t} h. Distance (km)?`, "SPEED & DISTANCE", sp * t, [`Distance = speed × time.`]);
+      if (k === 1) return mkQ(`${sp * t} km in ${t} h. Speed (km/h)?`, "SPEED & DISTANCE", sp, [`Speed = distance ÷ time.`]);
+      return mkQ(`${sp * t} km at ${sp} km/h. Time (h)?`, "SPEED & DISTANCE", t, [`Time = distance ÷ speed.`]);
+    }
+    case "inequality": {
+      const max = diff === "easy" ? 20 : diff === "medium" ? 100 : 1000;
+      const a = r(1, max), b = r(1, max), c = r(1, max), d = Math.random() < 0.3 ? a + b - c : r(1, max);
+      const L = a + b, R = c + d, ans = L > R ? ">" : L < R ? "<" : "=";
+      return { q: `${a} + ${b}  ?  ${c} + ${d}`, cat: "COMPARE", correct: ans, opts: [">", "<", "="], hints: [`Left side = ${L}.`, `Right side = ${R}.`] };
+    }
+    case "volume": {
+      const m = diff === "easy" ? 5 : diff === "medium" ? 10 : 15;
+      const l = r(1, m), w = r(1, m), h = r(1, m);
+      return mkQ(`Box ${l}×${w}×${h}. Volume?`, "VOLUME", l * w * h, [`Volume = length × width × height.`, `${l} × ${w} = ${l * w}`]);
+    }
   }
   const a = r(1, 50), b = r(1, 50);
   return mkQ(`${a} + ${b} = ?`, "ARITHMETIC", a + b);

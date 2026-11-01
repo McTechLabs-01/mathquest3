@@ -9,6 +9,7 @@ const NAV = [
   { to: "/", label: "Quests", icon: "🗺️" },
   { to: "/adventure", label: "Adventure", icon: "⚔️" },
   { to: "/duel", label: "Duels", icon: "🤺" },
+  { to: "/trophies", label: "Trophies", icon: "🏅" },
   { to: "/shop", label: "Shop", icon: "🛒" },
   { to: "/leaderboard", label: "Ranks", icon: "🏆" },
   { to: "/profile", label: "Hero", icon: "🧙" },
