@@ -42,7 +42,7 @@ export function Scratchpad() {
 
   return (
     <>
-      <button onClick={() => setOpen(true)} aria-label="Open scratchpad" className="fixed bottom-24 right-3 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-secondary text-secondary-foreground shadow-glow md:bottom-6">
+      <button onClick={() => setOpen(true)} aria-label="Open scratchpad" className="fixed bottom-[5.5rem] right-3 z-40 flex h-11 w-11 md:h-12 md:w-12 items-center justify-center rounded-full bg-secondary text-secondary-foreground shadow-glow md:bottom-6">
         <PencilLine className="h-5 w-5" />
       </button>
       <div className={`fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col border-l border-border bg-pad shadow-2xl transition-transform duration-300 ${open ? "translate-x-0" : "translate-x-full"}`}>

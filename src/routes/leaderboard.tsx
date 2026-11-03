@@ -23,7 +23,7 @@ function Board() {
   }, []);
   return (
     <div className="mx-auto max-w-2xl space-y-4">
-      <h1 className="text-4xl">Hall of Heroes</h1>
+      <h1 className="text-3xl sm:text-4xl">Hall of Heroes</h1>
       <p className="text-sm text-muted-foreground">Sign in with Google on the Hero page to appear here.</p>
       {!rows ? <p>Loading…</p> : rows.length === 0 ? <p className="text-muted-foreground">No heroes yet — be the first!</p> : (
         <ol className="space-y-2">

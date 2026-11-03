@@ -27,7 +27,7 @@ function Shop() {
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-end gap-3">
-        <h1 className="mr-auto text-4xl">Item Shop</h1>
+        <h1 className="mr-auto text-3xl sm:text-4xl">Item Shop</h1>
         <p className="text-sm text-muted-foreground">ATK {st.atk} · DEF {st.def} · HP {st.maxHp} · Crit {Math.round(st.crit * 100)}% · Gold +{Math.round(st.goldBonus * 100)}%</p>
       </div>
       {(["weapon", "shield", "hat", "pet"] as const).map((slot) => (

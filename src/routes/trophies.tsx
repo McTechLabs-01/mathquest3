@@ -26,7 +26,7 @@ function Trophies() {
     <div className="mx-auto max-w-4xl space-y-8">
       <section className="space-y-3">
         <div className="flex items-end justify-between">
-          <h1 className="text-4xl">Daily Quests</h1>
+          <h1 className="text-3xl sm:text-4xl">Daily Quests</h1>
           <span className="font-display text-lg text-primary">🔥 {s.loginStreak ?? 0}-day streak</span>
         </div>
         <div className="grid gap-3 md:grid-cols-3">

@@ -25,7 +25,7 @@ function Adventure() {
   if (boss) return <Battle key={boss.id} boss={boss} onExit={() => setBoss(null)} />;
   return (
     <div className="space-y-5">
-      <h1 className="text-4xl">World Map</h1>
+      <h1 className="text-3xl sm:text-4xl">World Map</h1>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
         {BOSSES.map((b) => {
           const locked = b.id > s.unlockedBoss, beaten = b.id < s.unlockedBoss;

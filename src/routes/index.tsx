@@ -29,7 +29,7 @@ function Hub() {
           <div className="sprite-bob flex h-20 w-20 items-center justify-center rounded-2xl bg-secondary text-5xl shadow-glow">{st.cls.icon}</div>
           <div className="min-w-0 flex-1">
             <p className="text-sm font-bold uppercase tracking-widest text-muted-foreground">{st.cls.name}</p>
-            <h1 className="text-3xl md:text-4xl">Welcome back, {s.name}!</h1>
+            <h1 className="truncate text-2xl sm:text-3xl md:text-4xl">Welcome back, {s.name}!</h1>
             <p className="text-muted-foreground">⭐ {s.totalStars} stars · 🎮 {s.totalGames} games · 🎯 {accuracy(s)}% · ⚔️ boss {Math.min(s.unlockedBoss, 10)}/10</p>
           </div>
           <Link to="/adventure" className="rounded-2xl bg-gold px-6 py-3 font-display text-xl text-primary-foreground shadow-glow transition hover:scale-105">⚔️ Adventure</Link>

@@ -32,7 +32,7 @@ function Profile() {
   };
   return (
     <div className="mx-auto max-w-2xl space-y-5">
-      <h1 className="text-4xl">Your Hero</h1>
+      <h1 className="text-3xl sm:text-4xl">Your Hero</h1>
       <div className="rounded-3xl border border-border bg-card p-5">
         {email ? (
           <div className="flex items-center gap-3"><span>☁️ Saving to the cloud as <b>{email}</b></span>
