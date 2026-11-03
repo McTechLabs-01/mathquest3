@@ -43,10 +43,10 @@ export function Shell({ children }: { children: ReactNode }) {
         </div>
       </header>
       <main className="mx-auto max-w-6xl px-4 py-5">{children}</main>
-      <nav className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-6 border-t border-border bg-card/95 backdrop-blur md:hidden">
+      <nav className="fixed inset-x-2 bottom-2 z-30 grid grid-cols-7 gap-0.5 rounded-3xl border border-border/40 bg-card/40 p-1 shadow-lg backdrop-blur-2xl backdrop-saturate-150 md:hidden" style={{ marginBottom: "env(safe-area-inset-bottom)" }}>
         {NAV.map((n) => (
-          <Link key={n.to} to={n.to} className={`flex flex-col items-center py-2 text-[11px] font-bold ${path === n.to ? "text-primary" : "text-muted-foreground"}`}>
-            <span className="text-xl">{n.icon}</span>{n.label}
+          <Link key={n.to} to={n.to} className={`flex min-w-0 flex-col items-center rounded-2xl py-1.5 text-[9px] font-bold leading-tight transition ${path === n.to ? "bg-primary/20 text-primary" : "text-muted-foreground"}`}>
+            <span className="text-lg leading-none">{n.icon}</span><span className="mt-0.5 w-full truncate text-center">{n.label}</span>
           </Link>
         ))}
       </nav>

@@ -244,6 +244,37 @@ export function makeQuestion(type: string, diff: Diff): Question {
       const l = r(1, m), w = r(1, m), h = r(1, m);
       return mkQ(`Box ${l}×${w}×${h}. Volume?`, "VOLUME", l * w * h, [`Volume = length × width × height.`, `${l} × ${w} = ${l * w}`]);
     }
+    case "missing": {
+      const max = diff === "easy" ? 20 : diff === "medium" ? 100 : 12;
+      if (diff === "hard") { const a = r(2, 12), b = r(2, max); return mkQ(`${a} × ? = ${a * b}`, "MISSING NUMBER", b, [`Divide: ${a * b} ÷ ${a}`]); }
+      const a = r(1, max), b = r(1, max);
+      return mkQ(`${a} + ? = ${a + b}`, "MISSING NUMBER", b, [`Subtract: ${a + b} − ${a}`]);
+    }
+    case "evenodd": {
+      const n = r(1, diff === "easy" ? 50 : diff === "medium" ? 999 : 99999);
+      return { q: `Is ${n.toLocaleString()} even or odd?`, cat: "EVEN & ODD", correct: n % 2 ? "Odd" : "Even", opts: ["Even", "Odd"], hints: [`Look only at the last digit.`, `Even numbers end in 0, 2, 4, 6 or 8.`] };
+    }
+    case "divisible": {
+      const ds = diff === "easy" ? [2, 5, 10] : diff === "medium" ? [2, 3, 5, 9] : [3, 4, 6, 7, 8, 9];
+      const d = ds[r(0, ds.length - 1)], n = d * r(3, diff === "hard" ? 40 : 20);
+      const others = [2, 3, 4, 5, 6, 7, 8, 9, 10].filter((x) => n % x !== 0);
+      const opts = shuffle([d, ...shuffle(others).slice(0, 3)]).map(String);
+      return { q: `Which number divides ${n} evenly?`, cat: "DIVISIBILITY", correct: String(d), opts, hints: [`Try dividing ${n} by each option.`, `Even → divisible by 2. Ends in 0/5 → by 5. Digit sum divisible by 3 → by 3.`] };
+    }
+    case "change": {
+      const paid = diff === "easy" ? 10 : diff === "medium" ? 20 : 50;
+      const cost = r(10, paid * 100 - 10) / 100;
+      return mkQ(`Item costs $${cost.toFixed(2)}.\nYou pay $${paid}. Change?`, "MONEY", Math.round((paid - cost) * 100) / 100, [`Change = paid − cost.`, `Count up from $${cost.toFixed(2)} to $${paid}.`]);
+    }
+    case "triangle": {
+      if (diff === "hard" || Math.random() < 0.4) { const b = r(2, 12) * 2, h = r(2, 12); return mkQ(`Triangle base ${b}, height ${h}.\nArea = ?`, "TRIANGLES", (b * h) / 2, [`Area = ½ × base × height.`, `${b} × ${h} = ${b * h}, then halve it.`]); }
+      const a = r(20, 80), b = r(20, 160 - a);
+      return mkQ(`Triangle angles: ${a}°, ${b}°, ?`, "TRIANGLES", 180 - a - b, [`Triangle angles add to 180°.`, `180 − ${a} − ${b}`]);
+    }
+    case "unitprice": {
+      const n = r(2, diff === "easy" ? 5 : 10), each = r(1, diff === "hard" ? 25 : 10);
+      return mkQ(`${n} potions cost $${n * each}.\nPrice of one?`, "UNIT PRICE", each, [`Share the total equally.`, `${n * each} ÷ ${n}`]);
+    }
   }
   const a = r(1, 50), b = r(1, 50);
   return mkQ(`${a} + ${b} = ?`, "ARITHMETIC", a + b);
