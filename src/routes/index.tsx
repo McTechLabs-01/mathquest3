@@ -25,18 +25,18 @@ function Hub() {
   return (
     <div className="space-y-6">
       <section className="pop-in relative overflow-hidden rounded-3xl border border-border bg-card p-5 md:p-7">
-        <div className="flex flex-wrap items-center gap-5">
-          <div className="sprite-bob flex h-20 w-20 items-center justify-center rounded-2xl bg-secondary text-5xl shadow-glow">{st.cls.icon}</div>
-          <div className="min-w-0 flex-1">
-            <p className="text-sm font-bold uppercase tracking-widest text-muted-foreground">{st.cls.name}</p>
+        <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 sm:flex sm:gap-5">
+          <div className="sprite-bob flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-secondary text-4xl shadow-glow sm:h-20 sm:w-20 sm:text-5xl">{st.cls.icon}</div>
+          <div className="min-w-0 sm:flex-1">
+            <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground sm:text-sm">{st.cls.name}</p>
             <h1 className="truncate text-2xl sm:text-3xl md:text-4xl">Welcome back, {s.name}!</h1>
-            <p className="text-muted-foreground">⭐ {s.totalStars} stars · 🎮 {s.totalGames} games · 🎯 {accuracy(s)}% · ⚔️ boss {Math.min(s.unlockedBoss, 10)}/10</p>
+            <p className="text-sm text-muted-foreground sm:text-base">⭐ {s.totalStars} · 🎮 {s.totalGames} · 🎯 {accuracy(s)}% · ⚔️ {Math.min(s.unlockedBoss, 10)}/10</p>
           </div>
-          <Link to="/adventure" className="rounded-2xl bg-gold px-6 py-3 font-display text-xl text-primary-foreground shadow-glow transition hover:scale-105">⚔️ Adventure</Link>
+          <Link to="/adventure" className="col-span-2 rounded-2xl bg-gold px-6 py-3 text-center font-display text-xl text-primary-foreground shadow-glow transition hover:scale-105 sm:col-span-1 sm:shrink-0">⚔️ Adventure</Link>
         </div>
       </section>
-      <div className="flex items-center gap-2">
-        <h2 className="mr-auto text-2xl">Quest Board</h2>
+      <div className="flex flex-wrap items-center gap-2">
+        <h2 className="mr-auto text-xl sm:text-2xl">Quest Board</h2>
         {(["all", "visual", "arcade"] as const).map((f) => (
           <button key={f} onClick={() => setFilter(f)} className={`rounded-full px-3 py-1 text-sm font-bold capitalize ${filter === f ? "bg-secondary text-secondary-foreground" : "bg-muted text-muted-foreground"}`}>{f}</button>
         ))}
